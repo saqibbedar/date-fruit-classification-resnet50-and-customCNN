@@ -1,7 +1,0 @@
-flask
-numpy
-pillow
-matplotlib
-ipykernel
-torch
-torchvision

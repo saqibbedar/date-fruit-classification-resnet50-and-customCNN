@@ -1,25 +1,41 @@
 [project]
-name = "Date fruit classification"
-version = "0.0.0"
-description = "A computer vision project to classify different types of date fruits using deep learning techniques."
+name = "date-fruit-classification"
+version = "0.1.0"
+description = "Date fruit variety classification with a fine-tuned ResNet-50 and a custom CNN in PyTorch."
+readme = "README.md"
+requires-python = ">=3.13"
 authors = [
-    { name="Saqib Bedar", email=null, github="https://github.com/saqibbedar" },
-    { name="Hamza Khan Tariq", email=null, github=null }
+    { name = "Saqib Bedar" },
+    { name = "Hamza Khan Tariq" },
+]
+dependencies = [
+    "flask",
+    "numpy",
+    "pillow",
+    "safetensors",
+    "torch>=2.16",
+    "torchvision>=0.29",
 ]
 
-[dependencies]
-python = "3.12"
-pip = "26.1.2"
-torch = "2.11.0+cu128"
-torchvision = "0.26.0+cu128"
-torchaudio = "2.11.0+cu128"
-ipykernel = "7.2.0"
-numpy = "2.4.4"
-flask = "3.1.3"
-pillow = "12.2.0"
+[project.urls]
+Repository = "https://github.com/saqibbedar/date-fruit-classification-resnet50-and-customCNN"
 
-[tool.project]
-model = "ResNet-50"
-framework = "PyTorch"
-task = "Multiclass image classification"
-classes = 10
+[dependency-groups]
+dev = [
+    "huggingface-hub",
+    "ipykernel",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false # scripts and notebooks, not an installable library
+
+# Linux and Windows get the CUDA 13.2 build (it also runs on CPU). macOS uses PyPI.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu132", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+torchvision = [{ index = "pytorch-cu132", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
